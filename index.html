@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Memory Match — EZ English Pro</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+
 <style>
 :root {
   --primary: #534AB7;
@@ -161,6 +162,115 @@ body{
 .lb-table td{ padding:.6rem .85rem; font-size:13px; color: var(--text); border-bottom:1px solid #f0eef8; }
 .lb-table tr.hi td{ background: var(--primary-light); }
 
+.ti{width:1em;height:1em;flex:none;vertical-align:-.12em}
+</style>
+<style id="kawaii">
+:root{--primary:#8b7cf6;--primary-dark:#6a5bd8;--primary-light:#f0edff;--ink:#4a3f8f;--bg:#fdf6ff;--border:#e3dcf7;--danger:#ff5c7a;--text:#3b3270}
+body{font-family:'Nunito',-apple-system,'Segoe UI',sans-serif;color:var(--text);
+ background:radial-gradient(600px 400px at 10% 0,#ffe3f1 0,transparent 70%),radial-gradient(600px 420px at 95% 10%,#dff3ff 0,transparent 70%),radial-gradient(700px 500px at 50% 110%,#e5ffe9 0,transparent 70%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(139,124,246,.16) 2px,transparent 2.5px);background-size:30px 30px;opacity:.6}
+#app{z-index:1}
+h1,.t-sec,.hud-val,.result-pts,.play-btn,.mlbl{font-family:'Baloo 2','Nunito',sans-serif}
+.page-header h1{font-size:34px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.page-header p{font-size:15px;color:#7a70b8;font-weight:600}
+.logo-svg{width:88px;height:80px;filter:drop-shadow(0 4px 0 rgba(74,63,143,.2));animation:bob 3s ease-in-out infinite}
+.trophy-ic{font-size:52px;color:#ffb800;filter:drop-shadow(0 3px 0 rgba(74,63,143,.2))}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+#s-setup,#s-lb{border:3px solid var(--ink);border-radius:30px;box-shadow:0 8px 0 var(--ink);background:#fff}
+.seg-label{color:#8d83c9;font-size:12px;font-weight:800}
+.mode-card,.t-btn{border:3px solid var(--border);border-radius:20px;box-shadow:0 4px 0 var(--border);transition:transform .15s var(--ease-spring),box-shadow .15s,border-color .15s,background .15s}
+.mode-card:hover,.t-btn:hover{transform:translateY(-2px);border-color:#c7bdf4;background:#faf8ff}
+.mode-card.sel,.t-btn.sel{border:3px solid var(--ink);background:var(--primary-light);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
+.mode-card:active,.t-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.mico{width:54px;height:54px;border-radius:50%;display:grid!important;place-items:center;margin:0 auto 8px;font-size:28px!important;border:3px solid var(--ink)}
+.mode-card:nth-child(1) .mico{background:#ffd3e6;color:#d6338a}.mode-card:nth-child(2) .mico{background:#cfeeff;color:#1c7cc4}.mode-card:nth-child(3) .mico{background:#fff0b8;color:#d98a00}
+.mlbl{font-size:15px!important;font-weight:700!important}.msub{font-size:12px!important;color:#8d83c9!important;font-weight:600}
+.t-sec{font-size:26px!important;font-weight:800!important;color:var(--ink)!important}.t-lbl{color:#8d83c9!important;font-weight:700}
+.play-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#a99cff,#8b7cf6);border:3px solid var(--ink);border-radius:22px;font-size:20px;font-weight:700;box-shadow:0 6px 0 var(--ink);padding:.8rem;transition:transform .12s,box-shadow .12s}
+.play-btn:hover{background:linear-gradient(#b4a9ff,#9486f8);transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.play-btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.play-btn .ti{font-size:22px}
+button:focus-visible,.mode-card:focus-visible,.t-btn:focus-visible,input:focus-visible{outline:3px solid #ffb800;outline-offset:3px}
+/* HUD */
+.hud-pill{border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 3px 0 var(--ink);padding:.4rem .5rem}
+.hud-val{font-size:24px;font-weight:800;color:var(--ink);line-height:1.1}
+.hud-lbl{font-size:11px;font-weight:800;color:#8d83c9;display:flex;align-items:center;justify-content:center;gap:4px}
+.hud-pill:nth-child(1) .hud-lbl .ti{color:#ffb800}.hud-pill:nth-child(2) .hud-lbl .ti{color:#e8588b}.hud-pill:nth-child(3) .hud-lbl .ti{color:#4aa8e8}
+.hud-timer-val.warn{animation:pulse .6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.exit-btn{border:3px solid var(--ink);border-radius:18px;color:var(--ink);box-shadow:0 3px 0 var(--ink);width:52px;height:52px;font-size:22px}
+.exit-btn:hover{background:#ffe3ea;color:var(--danger)}
+.timebar{height:14px;background:#fff;border:3px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:.8rem;flex-shrink:0}
+.timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8fe3c0,#ffd75e);border-radius:99px;transition:width 1s linear}
+.timebar.warn i{background:linear-gradient(90deg,#ff9ec7,#ff5c7a)}
+/* cards */
+.board{gap:10px}
+.cf{border-radius:18px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.cb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 61 37 91 39 68 58 76 87 50 71 24 87 32 58 9 39 39 37Z' fill='%23ffd75e' stroke='%234a3f8f' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='42' cy='52' r='3.4' fill='%234a3f8f'/%3E%3Ccircle cx='58' cy='52' r='3.4' fill='%234a3f8f'/%3E%3Ccircle cx='36' cy='60' r='4' fill='%23ff9ec7'/%3E%3Ccircle cx='64' cy='60' r='4' fill='%23ff9ec7'/%3E%3Cpath d='M45 59q5 5 10 0' fill='none' stroke='%234a3f8f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/62% no-repeat,linear-gradient(145deg,#c7bdff,#ffb9da)}
+.cb-inner{display:none}
+.cf-front{background:#fff;border:3px solid var(--ink);padding:6px;gap:2px}
+.cw:not(.flipped):not(.matched):hover .ci{transform:translateY(-4px)}
+.word-cap{color:#7a70b8;font-weight:800}
+.word-only{font-family:'Baloo 2',sans-serif;font-weight:700;color:var(--ink)}
+.cw[data-c="0"].matched .cf-front{background:#ffe0ee}.cw[data-c="1"].matched .cf-front{background:#d9f3ff}.cw[data-c="2"].matched .cf-front{background:#e0ffe9}
+.cw[data-c="3"].matched .cf-front{background:#fff3c4}.cw[data-c="4"].matched .cf-front{background:#ece6ff}.cw[data-c="5"].matched .cf-front{background:#ffe6d4}
+.cw.matched .cf-front{border-color:var(--ink)}
+.cw.matched{animation:pop .5s var(--ease-spring)}
+.cw.wrong .cf-front{background:#ffe3ea;border-color:var(--danger)}
+.cw.wrong{animation:shake .4s}
+@keyframes pop{40%{transform:scale(1.14)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (max-aspect-ratio:1/1){
+ .board.grid-24{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);max-width:480px}
+ .board.grid-36{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);max-width:640px}
+}
+/* result */
+.result-wrap{border:3px solid var(--ink);border-radius:28px;box-shadow:0 6px 0 var(--ink);background:#fff}
+.result-stars{display:flex;justify-content:center;gap:6px;margin-bottom:.4rem}
+.star{width:56px;height:56px;fill:#e9e4fa;stroke:#cfc7ee;stroke-width:1.4}
+.star.on{fill:#ffd75e;stroke:var(--ink);stroke-width:1.6;filter:drop-shadow(0 3px 0 rgba(74,63,143,.25));animation:starpop .5s var(--ease-spring) both}
+.result-stars .star:nth-child(2).on{animation-delay:.15s}.result-stars .star:nth-child(3).on{animation-delay:.3s}
+@keyframes starpop{from{transform:scale(0) rotate(-40deg)}}
+.result-pts{font-size:64px;font-weight:800;color:var(--ink)}
+#r-meta div{background:#f0edff!important;color:var(--ink)!important;border:2px solid var(--border);border-radius:99px!important;font-weight:700!important;font-size:13px!important}
+.save-row input{border:3px solid var(--border);border-radius:16px;font-family:inherit;font-weight:700}
+.save-row input:focus{border-color:var(--ink)}
+.save-row button,.act-btn{border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);font-family:inherit;font-weight:800;transition:transform .12s,box-shadow .12s}
+.save-row button{background:#8fe3c0;color:var(--ink);display:flex;align-items:center;gap:6px}
+.act-btn{background:#fff;color:var(--ink);font-size:14px;padding:.75rem}
+.act-btn:hover{background:#f6f3ff}.act-btn.primary{background:var(--primary);color:#fff}.act-btn.primary:hover{background:var(--primary-dark)}
+.act-btn:active,.save-row button:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+/* leaderboard */
+.lb-tab{padding:6px 12px;border:3px solid var(--border);border-radius:99px;cursor:pointer;font-size:12px;font-weight:800;background:#fff;color:#7a70b8;transition:all .15s}
+.lb-tab:hover{border-color:#c7bdf4}.lb-tab.on{background:var(--primary);border-color:var(--ink);color:#fff}
+.lb-table th{background:#f6f3ff;color:#8d83c9;font-weight:800}
+.lb-table td{font-size:14px;font-weight:700;border-bottom:2px dashed #ece6ff}
+.lb-table td:first-child{width:44px}
+.lb-table tbody tr:nth-child(-n+3) td:first-child{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--ink);text-align:center;border-radius:50%}
+.lb-table tbody tr:nth-child(1) td:first-child{background:#ffd75e}.lb-table tbody tr:nth-child(2) td:first-child{background:#e3e6ee}.lb-table tbody tr:nth-child(3) td:first-child{background:#ffc9a3}
+.lb-table tr.hi td{background:#fff3c4}
+/* confetti */
+.cf-piece{position:fixed;top:-14px;width:10px;height:14px;border-radius:3px;z-index:99;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg);opacity:.9}}
+@media (max-width:520px){.page-header h1{font-size:28px}.mode-grid{gap:8px}.mode-card{padding:.8rem .4rem}.msub{display:none}#s-setup{padding:1.5rem 1.2rem}}
+/* màn hình thấp: không để thẻ cài đặt bị cắt đầu/đáy */
+#s-setup,#s-lb{max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:1.6rem 2rem 1.8rem;box-shadow:0 6px 0 var(--ink)}
+#s-setup .page-header{margin-bottom:.6rem}
+#s-setup .game-icon{margin-bottom:0}
+.setup-container{margin:1rem 0 1.2rem;gap:1.1rem}
+.play-btn{flex-shrink:0}
+@media (max-height:900px){
+  .logo-svg{width:60px;height:54px}
+  .page-header h1{font-size:28px}
+  .page-header p{font-size:13px;margin-top:2px}
+  .mode-card{padding:.7rem .5rem}
+  .mico{width:44px;height:44px;font-size:23px!important;margin-bottom:5px}
+  .t-btn{padding:.4rem}.t-sec{font-size:22px!important}
+  .setup-container{margin:.7rem 0 .9rem;gap:.8rem}
+  .play-btn{padding:.6rem;font-size:18px}
+}
+@media (max-height:640px){.msub,#s-setup .page-header p{display:none}.logo-svg{width:44px;height:40px}.mode-card{padding:.5rem .4rem}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -168,7 +278,7 @@ body{
 
   <div id="s-setup" class="screen active">
     <div class="page-header">
-      <div class="game-icon">🃏</div>
+      <div class="game-icon"><svg class="logo-svg" viewBox="0 0 80 72" aria-hidden="true"><g transform="rotate(-14 30 40)"><rect x="8" y="10" width="40" height="54" rx="9" fill="#ff9ec7" stroke="#4a3f8f" stroke-width="3"/><circle cx="28" cy="37" r="9" fill="#fff" opacity=".55"/></g><g transform="rotate(10 52 38)"><rect x="32" y="8" width="40" height="54" rx="9" fill="#fff" stroke="#4a3f8f" stroke-width="3"/><circle cx="46" cy="32" r="2.6" fill="#4a3f8f"/><circle cx="58" cy="32" r="2.6" fill="#4a3f8f"/><circle cx="42" cy="38" r="3" fill="#ffb3c9"/><circle cx="62" cy="38" r="3" fill="#ffb3c9"/><path d="M47 40q5 5 10 0" fill="none" stroke="#4a3f8f" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
       <h1>Memory Match</h1>
       <p>Lật thẻ · Tìm cặp · Ghi điểm cao nhất</p>
     </div>
@@ -178,13 +288,28 @@ body{
         <div class="seg-label">Loại thẻ</div>
         <div class="mode-grid">
           <div class="mode-card sel" onclick="pickMode(this,'emoji')">
-            <span class="mico">🐶</span><span class="mlbl">Hình ảnh</span><span class="msub">Emoji dễ thương</span>
+            <span class="mico"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M15 8h.01" />
+  <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z" />
+  <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />
+  <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" />
+</svg></span><span class="mlbl">Hình ảnh</span><span class="msub">Emoji dễ thương</span>
           </div>
           <div class="mode-card" onclick="pickMode(this,'words')">
-            <span class="mico">📖</span><span class="mlbl">Từ vựng</span><span class="msub">Tiếng Anh cơ bản</span>
+            <span class="mico"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M3 16v-6a2 2 0 1 1 4 0v6" />
+  <path d="M3 13h4" />
+  <path d="M10 8v6a2 2 0 1 0 4 0v-1a2 2 0 1 0 -4 0v1" />
+  <path d="M20.732 12a2 2 0 0 0 -3.732 1v1a2 2 0 0 0 3.726 1.01" />
+</svg></span><span class="mlbl">Từ vựng</span><span class="msub">Tiếng Anh cơ bản</span>
           </div>
           <div class="mode-card" onclick="pickMode(this,'mixed')">
-            <span class="mico">🌟</span><span class="mlbl">Kết hợp</span><span class="msub">Hình ghép chữ</span>
+            <span class="mico"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z" />
+</svg></span><span class="mlbl">Kết hợp</span><span class="msub">Hình ghép chữ</span>
           </div>
         </div>
       </div>
@@ -205,20 +330,41 @@ body{
       </div>
     </div>
     
-    <button class="play-btn" onclick="startGame()">Bắt đầu chơi ▶</button>
+    <button class="play-btn" onclick="startGame()"><svg class="ti" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" stroke-width="0" fill="currentColor" />
+</svg> Bắt đầu chơi</button>
   </div>
 
   <div id="s-game" class="screen">
     <div class="hud-container">
       <div class="hud">
-        <div class="hud-pill"><div class="hud-val" id="h-score">0</div><div class="hud-lbl">Điểm</div></div>
-        <div class="hud-pill"><div class="hud-val hud-timer-val" id="h-time">30</div><div class="hud-lbl">Còn lại</div></div>
-        <div class="hud-pill"><div class="hud-val" id="h-pairs">0 / 8</div><div class="hud-lbl">Cặp</div></div>
+        <div class="hud-pill"><div class="hud-val" id="h-score">0</div><div class="hud-lbl"><svg class="ti" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z" stroke-width="0" fill="currentColor" />
+</svg> Điểm</div></div>
+        <div class="hud-pill"><div class="hud-val hud-timer-val" id="h-time">30</div><div class="hud-lbl"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+  <path d="M12 7v5l3 3" />
+</svg> Còn lại</div></div>
+        <div class="hud-pill"><div class="hud-val" id="h-pairs">0 / 8</div><div class="hud-lbl"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304z" />
+  <path d="M15 4h1a1 1 0 0 1 1 1v3.5" />
+  <path d="M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374" />
+</svg> Cặp</div></div>
       </div>
       <button class="exit-btn" onclick="quitGame()" title="Thoát">
-        <i class="ti ti-logout"></i>
+        <svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" />
+  <path d="M9 12h12l-3 -3" />
+  <path d="M18 15l3 -3" />
+</svg>
       </button>
     </div>
+    <div class="timebar" id="timebar"><i id="tbar"></i></div>
     <div class="board-container">
         <div id="board" class="board"></div>
     </div>
@@ -235,19 +381,48 @@ body{
     <div class="seg-label" style="text-align:center; margin-bottom:10px">Lưu điểm</div>
     <div class="save-row">
       <input id="pname" type="text" placeholder="Tên của bạn..." maxlength="20"/>
-      <button onclick="saveScore()">Lưu ↗</button>
+      <button onclick="saveScore()"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2" />
+  <path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M14 4l0 4l-6 0l0 -4" />
+</svg> Lưu</button>
     </div>
     
     <div class="act-row">
-      <button class="act-btn" onclick="showScreen('s-setup')">⚙ Cài đặt</button>
-      <button class="act-btn primary" onclick="startGame()">↺ Chơi lại</button>
-      <button class="act-btn" onclick="showLB()">🏆 BXH</button>
+      <button class="act-btn" onclick="showScreen('s-setup')"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" />
+  <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+</svg> Cài đặt</button>
+      <button class="act-btn primary" onclick="startGame()"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+  <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+</svg> Chơi lại</button>
+      <button class="act-btn" onclick="showLB()"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M8 21l8 0" />
+  <path d="M12 17l0 4" />
+  <path d="M7 4l10 0" />
+  <path d="M17 4v8a5 5 0 0 1 -10 0v-8" />
+  <path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+</svg> BXH</button>
     </div>
   </div>
 
   <div id="s-lb" class="screen">
     <div class="page-header" style="margin-bottom:1.25rem">
-      <div class="game-icon">🏆</div>
+      <div class="game-icon"><svg class="ti trophy-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M8 21l8 0" />
+  <path d="M12 17l0 4" />
+  <path d="M7 4l10 0" />
+  <path d="M17 4v8a5 5 0 0 1 -10 0v-8" />
+  <path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+</svg></div>
       <h1>Bảng xếp hạng</h1>
     </div>
     <div class="lb-tabs" id="lb-tabs" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem; justify-content: center;"></div>
@@ -255,8 +430,16 @@ body{
         <div id="lb-body"></div>
     </div>
     <div class="act-row" style="margin-top:1.25rem">
-      <button class="act-btn" onclick="showScreen('s-setup')">⚙ Cài đặt</button>
-      <button class="act-btn primary" onclick="startGame()">↺ Chơi lại</button>
+      <button class="act-btn" onclick="showScreen('s-setup')"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" />
+  <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+</svg> Cài đặt</button>
+      <button class="act-btn primary" onclick="startGame()"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  
+  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+  <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+</svg> Chơi lại</button>
     </div>
   </div>
 
@@ -362,7 +545,7 @@ function startGame(){
   ticker=setInterval(()=>{
     left--;
     const el=document.getElementById('h-time');
-    if(el){ el.textContent=left; el.classList.toggle('warn',left<=10); }
+    if(el){ el.textContent=left; el.classList.toggle('warn',left<=10); } syncBar();
     if(left<=0) endGame();
   },1000);
 }
@@ -372,7 +555,7 @@ function renderBoard(){
   b.innerHTML='';
   cards.forEach((c,i)=>{
     const w=document.createElement('div');
-    w.className='cw'; w.dataset.i=i;
+    w.className='cw'; w.dataset.i=i; w.dataset.c=c.id%6;
     const dots=Array(9).fill('<div class="cb-dot"></div>').join('');
     const front=c.type==='emoji'
       ?`<div class="emo-wrap"><span class="emo-span">${c.val}</span></div><div class="word-cap">${c.hint}</div>`
@@ -381,7 +564,7 @@ function renderBoard(){
       <div class="cf cb"><div class="cb-inner">${dots}</div></div>
       <div class="cf cf-front">${front}</div>
     </div>`;
-    w.addEventListener('mousedown',()=>flip(i));
+    w.addEventListener('pointerdown',e=>{e.preventDefault();flip(i);});
     b.appendChild(w);
   });
   
@@ -428,7 +611,10 @@ function flip(i){
   }
 }
 
-function syncHud(){
+function syncBar(){const t=document.getElementById('tbar');if(!t)return;t.style.width=Math.max(0,left/secs*100)+'%';document.getElementById('timebar').classList.toggle('warn',left<=10);}
+function starSVG(on){return `<svg class="star ${on?'on':''}" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" stroke-linejoin="round"/></svg>`;}
+function confetti(){const c=['#ff9ec7','#ffd75e','#8fe3c0','#a49de0','#7fc8ff'];for(let i=0;i<40;i++){const p=document.createElement('i');p.className='cf-piece';p.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};animation-delay:${Math.random()*.6}s;--dx:${(Math.random()-.5)*160}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),3200);}}
+function syncHud(){ syncBar();
   document.getElementById('h-score').textContent=score;
   document.getElementById('h-pairs').textContent=matched+' / '+pairsCount;
   document.getElementById('h-time').textContent=left;
@@ -437,18 +623,18 @@ function syncHud(){
 function endGame(){
   clearInterval(ticker);
   const win = matched === pairsCount;
-  if(win) playSound('win');
+  if(win){ playSound('win'); confetti(); }
   const bonus = win ? Math.ceil(left * 3 * (pairsCount/8)) : 0;
   score += bonus;
   lastR={score,matched,mode,secs,ts:Date.now(), pairsCount};
-  document.getElementById('r-stars').textContent= (matched/pairsCount) >= 1 ? '⭐⭐⭐' : (matched/pairsCount) >= 0.7 ? '⭐⭐' : '⭐';
+  {const n=(matched/pairsCount)>=1?3:(matched/pairsCount)>=0.7?2:1; document.getElementById('r-stars').innerHTML=[1,2,3].map(k=>starSVG(k<=n)).join('');}
   document.getElementById('r-score').textContent=score;
   const mn={emoji:'Hình ảnh',words:'Từ vựng',mixed:'Kết hợp'};
   document.getElementById('r-meta').innerHTML=
     `<div style="background:#f5f4f9; color:#666; padding:4px 12px; border-radius:8px; font-size:12px; font-weight:500">${mn[mode]}</div>`+
     `<div style="background:#f5f4f9; color:#666; padding:4px 12px; border-radius:8px; font-size:12px; font-weight:500">${secs}s</div>`+
     `<div style="background:#f5f4f9; color:#666; padding:4px 12px; border-radius:8px; font-size:12px; font-weight:500">${matched}/${pairsCount} cặp</div>`+
-    (bonus?`<div style="background:#EEEDFE; color:#534AB7; padding:4px 12px; border-radius:8px; font-size:12px; font-weight:600">+${bonus} bonus 🎉</div>`:'');
+    (bonus?`<div style="background:#EEEDFE; color:#534AB7; padding:4px 12px; border-radius:8px; font-size:12px; font-weight:600">+${bonus} bonus</div>`:'');
   showScreen('s-result');
 }
 
@@ -475,7 +661,7 @@ function showLB(m,t){
       let lb=[]; try{lb=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
       if(!lb.length) return;
       const tb=document.createElement('div');
-      tb.style.cssText = "padding:4px 10px; border:1.5px solid #e8e6f0; border-radius:8px; cursor:pointer; font-size:11px; font-weight:500; background:"+(mm===m&&tt===t?'#534AB7':'#fff')+"; color:"+(mm===m&&tt===t?'#fff':'#666');
+      tb.className='lb-tab'+(mm===m&&tt===t?' on':'');
       tb.textContent=`${mn[mm]} ${tt}s`; tb.onclick=()=>showLB(mm,tt); tabs.appendChild(tb);
     }));
   }
